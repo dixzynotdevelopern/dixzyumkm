@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- WAJIB DICODING -->
+<meta name="dicoding:email" content="akhmadazriladityaa@gmail.com">
+
+<title>UMKM AI Marketplace - Akhmad Azril Aditya</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fb;
+}
+
+/* NAVBAR */
+nav {
+    background: #0078D4;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+nav input {
+    padding: 7px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg,#0078D4,#00c6ff);
+    color: white;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 15px;
+}
+
+/* BUTTON */
+button {
+    background: #0078D4;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    flex: 1;
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div><b>UMKM AI Marketplace</b></div>
+    <input type="text" id="search" placeholder="Cari produk..." onkeyup="searchProduct()">
+</nav>
+
+<header>
+    <h1>Platform UMKM Berbasis AI</h1>
+    <p>By Akhmad Azril Aditya</p>
+</header>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+<h2>📊 Dashboard</h2>
+<div class="dashboard">
+    <div class="stat">Produk: 6</div>
+    <div class="stat">Penjualan: 120</div>
+    <div class="stat">User: 45</div>
+</div>
+
+<!-- PRODUK -->
+<h2>🛒 Produk UMKM</h2>
+<div class="grid" id="productList">
+
+<div class="card" data-name="kopi">
+<h3>Kopi Lokal</h3>
+<p>Rp 25.000</p>
+<button onclick="addCart('Kopi Lokal')">Tambah</button>
+</div>
+
+<div class="card" data-name="keripik">
+<h3>Keripik Pisang</h3>
+<p>Rp 15.000</p>
+<button onclick="addCart('Keripik Pisang')">Tambah</button>
+</div>
+
+<div class="card" data-name="batik">
+<h3>Batik Handmade</h3>
+<p>Rp 120.000</p>
+<button onclick="addCart('Batik Handmade')">Tambah</button>
+</div>
+
+<div class="card" data-name="tas">
+<h3>Tas Anyaman</h3>
+<p>Rp 75.000</p>
+<button onclick="addCart('Tas Anyaman')">Tambah</button>
+</div>
+
+</div>
+
+<!-- AI REKOMENDASI -->
+<h2>🤖 Rekomendasi AI</h2>
+<div class="card" id="aiBox">
+Klik produk untuk melihat rekomendasi...
+</div>
+
+<!-- CART -->
+<h2>🧾 Keranjang</h2>
+<div class="card" id="cart">
+Belum ada barang
+</div>
+
+</div>
+
+<footer>
+© 2026 Akhmad Azril Aditya
+</footer>
+
+<script>
+let cart = [];
+
+function addCart(item){
+    cart.push(item);
+    document.getElementById("cart").innerHTML = cart.join("<br>");
+    aiRecommend(item);
+}
+
+function searchProduct(){
+    let input = document.getElementById("search").value.toLowerCase();
+    let cards = document.querySelectorAll(".card[data-name]");
+
+    cards.forEach(c=>{
+        if(c.dataset.name.includes(input)){
+            c.style.display="block";
+        } else {
+            c.style.display="none";
+        }
+    });
+}
+
+/* SIMULASI AI */
+function aiRecommend(item){
+    let result = "";
+
+    if(item.includes("Kopi")){
+        result = "Rekomendasi: Gula Aren, Snack Pendamping";
+    } else if(item.includes("Keripik")){
+        result = "Rekomendasi: Minuman Dingin";
+    } else {
+        result = "Rekomendasi produk lain dari UMKM";
+    }
+
+    document.getElementById("aiBox").innerHTML = result;
+}
+</script>
+
+</body>
+</html>
